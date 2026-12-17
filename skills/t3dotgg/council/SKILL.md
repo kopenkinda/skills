@@ -48,6 +48,41 @@ If a delegate gives no score, write `no score`. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
+## Adversarial mode
+
+Use this mode only when the user asks council to interrogate, break, or stress
+test the work. The delegates stop reviewing and try to break the change. A
+finding survives only when a run proves it.
+
+State the intent of the change in a sentence or two, from the user's request,
+the commits, and the PR description. Ask the user if it is unclear.
+
+Each delegate needs its own checkout, because it writes and runs repros. In
+T3 Code, pass `isolation: "worktree"`. A worktree starts from the last commit,
+so if the scope includes uncommitted edits, save them as a patch outside the
+repo and have each delegate apply it first. Give each delegate the scope, the
+intent, and this brief:
+
+> Break this change. Prove each finding with a run against the real code: a
+> failing test, a repro script, or command output that shows the wrong
+> behavior. For a design or plan, run a prototype or probe the current tree.
+> Keep repros in your own checkout. Never touch production data or shared
+> services. Report each finding with a title, the exact command, the output it
+> printed, and the output the intent requires. Leave out anything you did not
+> run: style, naming, structure, and risks that need a future change to
+> matter. No findings is a valid result. End with a score out of 10.
+
+Rerun each finding's command yourself. Keep a finding when the output shows
+the failure and the failure breaks the intent. Drop the rest. Merge findings
+that share a root cause.
+
+Report the intent, then each verified finding with its command, its output,
+how it breaks the intent, and which delegates found it. Say "no verified
+findings" when none survive. For each delegate, give the count of dropped
+findings and why.
+
+## After the reviews
+
 If you agree with their recommendations, make the changes and request a fresh
 review after. Continue this process until all delegates are satisfied with the
 outcome.
